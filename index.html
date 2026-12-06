@@ -1,1 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portofolio – Mohamad Fachri Ningrat</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#eef2f8;--surface:#ffffff;--ink:#16213e;--muted:#55627f;--line:#d5dcea;
+  --accent:#2f5bff;--accent-ink:#ffffff;--mint:#19a97f;--sun:#ffc86b;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1527;--surface:#182038;--ink:#eaf0ff;--muted:#9aa8c9;--line:#2a3558;
+  --accent:#7b96ff;--accent-ink:#0f1527;--mint:#3ed6a5;--sun:#ffd58a;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1527;--surface:#182038;--ink:#eaf0ff;--muted:#9aa8c9;--line:#2a3558;
+  --accent:#7b96ff;--accent-ink:#0f1527;--mint:#3ed6a5;--sun:#ffd58a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+nav b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.15rem}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:.95rem}
+nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
+.hero{padding:56px 0 88px}
+.status{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 16px 6px 12px;font-size:.92rem;color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mint);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--mint) 60%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}html{scroll-behavior:auto}}
+.hero h1{font-size:clamp(2.6rem,8vw,6rem);font-weight:800;margin:28px 0 24px}
+.hero h1 span{display:block;color:var(--accent)}
+.hero p{max-width:34em;font-size:1.2rem;color:var(--muted);margin:0 0 32px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:14px 26px;border-radius:14px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-2px)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:36px}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:48px}
+.about p{margin:0 0 16px;max-width:36em}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;align-self:start}
+.facts dt{font-size:.88rem;color:var(--muted)}
+.facts dd{margin:0 0 16px;font-weight:600}.facts dd:last-child{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.tags li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:500}
+.tags li:nth-child(3n+1){border-color:var(--accent)}
+.tags li:nth-child(3n+2){border-color:var(--mint)}
+.tags li:nth-child(3n){border-color:var(--sun)}
+.projects{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;grid-column:span 2;display:flex;flex-direction:column;gap:12px;min-height:240px}
+.card:first-child{grid-column:span 4;background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.card:first-child p{color:inherit;opacity:.88}
+.card h3{font-size:1.5rem}
+.card p{margin:0;color:var(--muted)}
+.card small{margin-top:auto;font-weight:600}
+.timeline{list-style:none;margin:0;padding:0 0 0 28px;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 32px}
+.timeline li::before{content:"";position:absolute;left:-37px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline h3{font-size:1.3rem}
+.timeline span{color:var(--muted);font-size:.93rem}
+.timeline p{margin:6px 0 0;max-width:38em}
+.contact{text-align:left}
+.contact a.big{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(1.6rem,6vw,3.6rem);text-decoration:none;border-bottom:4px solid var(--accent);word-break:break-all}
+.links{display:flex;gap:22px;margin-top:32px;flex-wrap:wrap}
+footer{padding:32px 0 48px;color:var(--muted);font-size:.9rem}
+@media (max-width:760px){
+  .about{grid-template-columns:1fr}
+  .projects{grid-template-columns:1fr}.card,.card:first-child{grid-column:auto}
+  nav ul{gap:14px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <b>Mohamad Fachri Ningrat</b>
+    <ul>
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#proyek">Proyek</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </nav>
 
+  <header class="hero">
+    <div class="status"><i class="dot"></i>Terbuka untuk peluang baru</div>
+    <h1>Halo, saya <span>Mohamad Fachri Ningrat.</span></h1>
+    <p>Saya adalah mahasiswa Universitas Pamulang prodi Sistem Informasi yang tertarik pada teknologi.</p>
+    <div class="btns">
+      <a class="btn main" href="#proyek">Lihat karya saya</a>
+      <a class="btn" href="#kontak">Hubungi saya</a>
+    </div>
+  </header>
+
+  <section id="tentang">
+    <h2>Tentang saya</h2>
+    <div class="about">
+      <div>
+        <p>Mahasiswa yang senang membangun hal berguna. Saya adalah seorang pelajar yang memiliki ketertarikan di bidang teknologi.</p>
+        <p>Saya suka memahami cara sebuah sistem bekerja di balik layar, lalu belajar membuatnya sendiri, mulai dari program C++, desain database, sampai latihan query SQL untuk mengolah data.</p>
+        <p>Saya lebih nyaman belajar sambil mencoba langsung, salah, lalu memperbaikinya. Buat saya, setiap percobaan adalah langkah menuju hasil yang lebih rapi dan lebih bermanfaat.</p>
+      </div>
+      <dl class="facts">
+        <dt>Lokasi</dt><dd>Tangerang, Banten</dd>
+        <dt>Pendidikan</dt><dd>SMK Multimedia</dd>
+        <dt>Kuliah</dt><dd>Program Studi Sistem Informasi</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="keahlian">
+    <h2>Keahlian</h2>
+    <ul class="tags">
+      <li>Komunikasi</li><li>Kerja tim</li><li>Pemecahan masalah</li><li>Keahlian lain</li>
+    </ul>
+  </section>
+
+  <section id="proyek">
+    <h2>Proyek pilihan</h2>
+    <div class="projects">
+      <article class="card">
+        <h3>Karya Sistem Informasi</h3>
+        <p>Kumpulan tugas yang saya kerjakan selama belajar Sistem Informasi: membuat program dengan C++, merancang desain database, dan berlatih menulis query SQL untuk mengolah data. Dari sini saya belajar menyusun logika dan data agar rapi dan mudah dipakai.</p>
+        <small>Kategori: Sistem Informasi</small>
+      </article>
+      <article class="card">
+        <h3>Karya visual multimedia</h3>
+        <p>Kumpulan desain dan video pendek yang menyampaikan pesan rumit dengan cara singkat dan enak dilihat.</p>
+        <small>Kategori: Multimedia</small>
+      </article>
+    </div>
+  </section>
+
+  <section id="pengalaman">
+    <h2>Perjalanan</h2>
+    <ol class="timeline">
+      <li><h3>Mengubah ide jadi karya nyata</h3><span>Sekarang</span><p>Menggabungkan ilmu Sistem Informasi dengan rasa ingin tahu untuk membuat solusi yang mudah dipakai orang lain.</p></li>
+      <li><h3>Belajar lewat proyek dan kerja tim</h3><span>Selama kuliah</span><p>Menangani tugas dan proyek bersama, dari merumuskan masalah sampai menyajikan hasil akhirnya.</p></li>
+      <li><h3>Memilih Sistem Informasi</h3><span>Awal perjalanan</span><p>Tertarik pada cara teknologi dan kebutuhan orang bertemu, lalu memutuskan mendalaminya.</p></li>
+    </ol>
+  </section>
+
+  <section id="kontak" class="contact">
+    <h2>Ayo ngobrol</h2>
+    <a class="big" href="mailto:Fachrymuhammad15@gmail.com">Fachrymuhammad15@gmail.com</a>
+    <div class="links">
+      <a href="#kontak">LinkedIn</a>
+      <a href="#kontak">Instagram</a>
+      <a href="#kontak">GitHub</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Mohamad Fachri Ningrat. Dibuat dengan penuh semangat.</footer>
+</div>
+</body>
+</html>
